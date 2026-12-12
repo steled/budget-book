@@ -142,5 +142,7 @@ full values reference.
 - **🤖 Renovate** (`renovate.yaml`) — weekly dependency updates.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
-`feat:`/`fix:`/`perf:` drive minor/patch releases, `!:`/`BREAKING CHANGE`
-drives a major release, `chore:`/`docs:`/`ci:`/`refactor:` do not release.
+A release happens when code, image or chart changed (see the paths in
+`auto-release.yaml`); changes to documentation, tests or workflows alone do not
+release. `feat:` raises the minor version, `!:`/`BREAKING CHANGE` in the subject
+the major, and any other commit, including `chore(deps):`, the patch.
