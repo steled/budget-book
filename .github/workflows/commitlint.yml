@@ -1,0 +1,14 @@
+name: 📝 Commitlint
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    name: commitlint
+    uses: steled/github-workflows/.github/workflows/commitlint.yml@b31c2a20f6ab0d611d516c21b8b8e053bccfd5f5 # v1.0.0
