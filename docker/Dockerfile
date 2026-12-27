@@ -7,6 +7,7 @@ ARG APP_VERSION=dev
 
 WORKDIR /build
 
+# Release pipeline test, to be removed again.
 COPY go.mod go.sum ./
 RUN go mod download
 
