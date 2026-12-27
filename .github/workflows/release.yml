@@ -31,7 +31,7 @@ jobs:
   plan:
     name: plan
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    uses: steled/github-workflows/.github/workflows/semver-tag.yml@b31c2a20f6ab0d611d516c21b8b8e053bccfd5f5 # v1.0.0
+    uses: steled/github-workflows/.github/workflows/semver-tag.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
     permissions:
       contents: write
     with:
@@ -64,7 +64,7 @@ jobs:
     name: tag
     needs: [plan, test]
     if: ${{ !cancelled() && needs.test.result == 'success' && needs.plan.outputs.new-tag != '' }}
-    uses: steled/github-workflows/.github/workflows/semver-tag.yml@b31c2a20f6ab0d611d516c21b8b8e053bccfd5f5 # v1.0.0
+    uses: steled/github-workflows/.github/workflows/semver-tag.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
     permissions:
       contents: write
     with:
@@ -79,7 +79,7 @@ jobs:
       ((needs.tag.result == 'success' && needs.tag.outputs.new-tag != '') ||
        (needs.tag.result == 'skipped' &&
         (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/'))))
-    uses: steled/github-workflows/.github/workflows/release-image-chart.yml@b31c2a20f6ab0d611d516c21b8b8e053bccfd5f5 # v1.0.0
+    uses: steled/github-workflows/.github/workflows/release-image-chart.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
     permissions:
       contents: write
       packages: write

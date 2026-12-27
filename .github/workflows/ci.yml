@@ -21,7 +21,7 @@ permissions:
 jobs:
   changes:
     name: changes
-    uses: steled/github-workflows/.github/workflows/changes.yml@b31c2a20f6ab0d611d516c21b8b8e053bccfd5f5 # v1.0.0
+    uses: steled/github-workflows/.github/workflows/changes.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
     with:
       ref: ${{ inputs.ref }}
       force: ${{ inputs.force || false }}
@@ -40,7 +40,7 @@ jobs:
     name: go-helm
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    uses: steled/github-workflows/.github/workflows/ci-go-helm.yml@b31c2a20f6ab0d611d516c21b8b8e053bccfd5f5 # v1.0.0
+    uses: steled/github-workflows/.github/workflows/ci-go-helm.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
     with:
       chart-path: helm/budget-book
       hostname: budget-book.example.com

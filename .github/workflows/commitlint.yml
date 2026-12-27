@@ -11,4 +11,4 @@ permissions:
 jobs:
   commitlint:
     name: commitlint
-    uses: steled/github-workflows/.github/workflows/commitlint.yml@b31c2a20f6ab0d611d516c21b8b8e053bccfd5f5 # v1.0.0
+    uses: steled/github-workflows/.github/workflows/commitlint.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
