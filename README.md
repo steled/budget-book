@@ -1,6 +1,6 @@
 # 📒 Budget Book
 
-[![Test](https://github.com/steled/budget-book/actions/workflows/test.yaml/badge.svg)](https://github.com/steled/budget-book/actions/workflows/test.yaml)
+[![CI and release](https://github.com/steled/budget-book/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/steled/budget-book/actions/workflows/release.yml)
 [![Latest Tag](https://img.shields.io/github/v/tag/steled/budget-book?label=release)](https://github.com/steled/budget-book/tags)
 [![Go Version](https://img.shields.io/badge/go-1.26-00ADD8?logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
@@ -129,20 +129,22 @@ full values reference.
 
 ## CI/CD
 
-- **🧪 Test** (`test.yaml`) — Dockerfile lint (hadolint), `golangci-lint`,
-  Helm chart lint/template (both gateway and ingress networking modes),
-  `go test -race` with coverage.
-- **📝 Commitlint** (`commitlint.yaml`) — enforces Conventional Commits on
+The workflows call the shared ones in [steled/github-workflows](https://github.com/steled/github-workflows).
+
+- **🧪 CI** (`ci.yml`) — Dockerfile lint (hadolint), `golangci-lint`,
+  Helm chart lint/template (gateway, ingress, existing secret),
+  `go test -race` with coverage. Skipped if no relevant file changed.
+- **📝 Commitlint** (`commitlint.yml`) — enforces Conventional Commits on
   every PR.
-- **🏷️ Auto Release** (`auto-release.yaml`) — on push to `main`, derives the
-  next semver from Conventional Commit subjects and tags `vX.Y.Z`.
-- **🚀 Release** (`release.yaml`) — on tag push, builds and pushes the
-  multi-arch Docker image and the Helm chart (OCI) to GHCR, and creates a
-  GitHub Release with a generated changelog.
-- **🤖 Renovate** (`renovate.yaml`) — weekly dependency updates.
+- **🚀 Release** (`release.yml`) — on push to `main`, derives the next semver
+  from Conventional Commit subjects, runs the CI, tags `vX.Y.Z`, then builds and
+  pushes the multi-arch Docker image and the Helm chart (OCI) to GHCR and
+  creates a GitHub Release with a generated changelog. Pushed tags and manual
+  runs are tested too.
+- **🤖 Renovate** (`renovate.yml`) — weekly dependency updates.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
 A release happens when code, image or chart changed (see the paths in
-`auto-release.yaml`); changes to documentation, tests or workflows alone do not
+`release.yml`); changes to documentation, tests or workflows alone do not
 release. `feat:` raises the minor version, `!:`/`BREAKING CHANGE` in the subject
 the major, and any other commit, including `chore(deps):`, the patch.
